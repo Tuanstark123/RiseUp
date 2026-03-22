@@ -19,41 +19,45 @@ public class SettingsController : MonoBehaviour
 
     private bool isSoundOn = true;
     private bool isVibraOn = true;
-    private float lastVolume = 1f; // Biến phụ để nhớ âm lượng cũ
+    private float lastVolume = 1f; 
 
     void Start()
     {
-        // Khôi phục giá trị cũ
         lastVolume = PlayerPrefs.GetFloat("MusicVolume", 1f);
         isSoundOn = PlayerPrefs.GetInt("SoundOn", 1) == 1;
         isVibraOn = PlayerPrefs.GetInt("VibrationOn", 1) == 1;
 
-        // Cập nhật Slider
-        if (volumeSlider != null) volumeSlider.value = isSoundOn ? lastVolume : 0;
+        if (volumeSlider != null) 
+        {
+            // Tránh trigger sự kiện OnValueChanged lúc khởi tạo
+            volumeSlider.SetValueWithoutNotify(isSoundOn ? lastVolume : 0);
+        }
         AudioListener.volume = isSoundOn ? lastVolume : 0;
 
         UpdateUI();
     }
 
-    // 1. Hàm cho Slider (On Value Changed)
+    // 1. Hàm cho Slider kéo tay
     public void OnSliderChanged(float value)
     {
         AudioListener.volume = value;
-        PlayerPrefs.SetFloat("MusicVolume", value);
 
-        // Nếu người chơi tự kéo slider về 0, cập nhật trạng thái icon luôn
         if (value > 0)
         {
-            lastVolume = value;
+            lastVolume = value; // Chỉ nhớ âm lượng khi nó > 0
+            PlayerPrefs.SetFloat("MusicVolume", value);
             isSoundOn = true;
         }
-        else isSoundOn = false;
+        else 
+        {
+            isSoundOn = false;
+        }
 
         PlayerPrefs.SetInt("SoundOn", isSoundOn ? 1 : 0);
         UpdateUI();
     }
 
-    // 2. Hàm cho Nút Sound (Bấm vào cái Loa) - ĐÃ SỬA TÍ NÀY
+    // 2. Hàm cho Nút Bấm (Toggle)
     public void ToggleSound()
     {
         isSoundOn = !isSoundOn;
@@ -61,16 +65,17 @@ public class SettingsController : MonoBehaviour
 
         if (volumeSlider != null)
         {
-            // Nếu bật: kéo về mức cũ. Nếu tắt: kéo về 0.
-            volumeSlider.value = isSoundOn ? (lastVolume > 0.1f ? lastVolume : 1f) : 0;
+            float targetValue = isSoundOn ? (lastVolume > 0.05f ? lastVolume : 1f) : 0f;
+            volumeSlider.value = targetValue; // Lệnh này sẽ tự động gọi luôn hàm OnSliderChanged ở trên
         }
-
-        AudioListener.volume = isSoundOn ? volumeSlider.value : 0;
-
-        UpdateUI();
+        else
+        {
+            AudioListener.volume = isSoundOn ? lastVolume : 0;
+            UpdateUI();
+        }
     }
 
-    // 3. Hàm cho Nút Vibration (Giữ nguyên)
+    // 3. Hàm cho Nút Vibration
     public void ToggleVibration()
     {
         isVibraOn = !isVibraOn;
@@ -85,7 +90,6 @@ public class SettingsController : MonoBehaviour
         UpdateUI();
     }
 
-    // 4. Hàm cho Nút Chính sách (Privacy) (Giữ nguyên)
     public void OpenPrivacy()
     {
         Application.OpenURL(privacyURL);

@@ -11,8 +11,8 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
+  - Balloon
+  - Protector
   - 
   - 
   - 
@@ -40,4 +40,13 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: background
+    uniqueID: 1911940819
+    locked: 0
+  - name: player
+    uniqueID: 1539929021
+    locked: 0
+  - name: enemies
+    uniqueID: 1142325869
     locked: 0
