@@ -12,9 +12,8 @@ public class ObstacleSpawner : MonoBehaviour
 
     void Update()
     {
-        // KẾT NỐI VỚI CHỈ HUY: Game chưa bắt đầu thì chưa thả
-        if (GameManager.instance != null && !GameManager.instance.isGameStarted) return;
-
+        // --- ĐÃ SỬA: Chỉ ĐỨNG IM khi game "chưa bắt đầu" VÀ "chưa kết thúc" (tức là lúc mới mở app)
+        if (GameManager.instance != null && !GameManager.instance.isGameStarted && !GameManager.instance.isGameOver) return;
         // Bộ đếm thời gian
         timer += Time.deltaTime;
         if (timer >= spawnRate)
