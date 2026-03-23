@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "568317097651",
+    "project_id": "rise-f9865",
+    "storage_bucket": "rise-f9865.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:568317097651:android:c2351e0f688c27284b62c6",
+        "android_client_info": {
+          "package_name": "com.game.riseup"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB8mMgO_iLhdF5WRtOdoFUlSdm3OURrDo0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

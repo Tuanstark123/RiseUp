@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" package="com.game.riseupcodegym.Boomchip2player">
+  <uses-permission android:name="android.permission.BLUETOOTH" />
+  <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+  <queries>
+    <intent>
+      <action android:name="com.game.riseupgoogle.android.gms.ads.service.CACHE" />
+    </intent>
+    <intent>
+      <action android:name="com.game.riseupgoogle.android.gms.ads.service.START" />
+    </intent>
+  </queries>
+  <application android:hardwareAccelerated="true" tools:node="merge">
+    <activity android:name="com.game.riseupunity3d.player.UnityPlayerActivity" android:theme="@style/UnityThemeSelector" android:exported="true" android:configChanges="fontScale|layoutDirection|keyboard|keyboardHidden|locale|mnc|mcc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|touchscreen">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+      <meta-data android:name="unityplayer.UnityActivity" android:value="true" />
+    </activity>
+  </application>
+</manifest>
