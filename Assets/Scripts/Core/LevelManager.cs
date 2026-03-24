@@ -54,6 +54,17 @@ public class LevelManager : MonoBehaviour
                     // ĐÃ SỬA: Chỉ in ra đúng con số, không kèm chữ "/ 45 LEVEL" nữa
                     levelUIText.text = activeLevel.ToString();
                 }
+
+                // --- ĐÃ SỬA: Gọi hiệu ứng Fade thay vì Destroy ngay lập tức ---
+                GameObject[] oldObstacles = GameObject.FindGameObjectsWithTag("Obstacle");
+                foreach (GameObject obs in oldObstacles)
+                {
+                    Obstacle obsScript = obs.GetComponent<Obstacle>();
+                    if (obsScript != null) 
+                        obsScript.FadeAndDestroy(); // Chạy hiệu ứng mờ
+                    else 
+                        Destroy(obs); // Đề phòng lỗi
+                }
             }
         }
     }
